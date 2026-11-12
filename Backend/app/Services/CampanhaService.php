@@ -73,6 +73,7 @@ class CampanhaService
                 'otp_validade_minutos' => $atual->otp_validade_minutos,
                 'sms_resultado_ativo' => $atual->sms_resultado_ativo,
                 'texto_sms_resultado' => $atual->texto_sms_resultado,
+                'telefone_notificacao_vencedor' => $atual->telefone_notificacao_vencedor,
             ]);
 
             $this->criarQuadrados($nova);
@@ -597,7 +598,7 @@ class CampanhaService
 
             $campanha->update(array_intersect_key($dados, array_flip([
                 'nome', 'slug', 'data_inicio', 'data_fim', 'total_quadrados', 'total_premios', 'otp_validade_minutos',
-                'sms_resultado_ativo', 'texto_sms_resultado',
+                'sms_resultado_ativo', 'texto_sms_resultado', 'telefone_notificacao_vencedor',
             ])));
 
             return $campanha->fresh();

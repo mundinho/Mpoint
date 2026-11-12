@@ -30,6 +30,12 @@ class MozSmsService
         return $this->enviarBruto($usuario->telefone, $tipo, $mensagem, ['usuario_id' => $usuario->id]);
     }
 
+    /** SMS para um número avulso (ex.: aviso de vencedor configurado na campanha). */
+    public function enviarParaNumero(string $telefone, string $tipo, string $mensagem): array
+    {
+        return $this->enviarBruto($telefone, $tipo, $mensagem, []);
+    }
+
     public function enviarParaAdmin(Administrador $administrador, string $tipo, string $mensagem): array
     {
         return $this->enviarBruto($administrador->telefone, $tipo, $mensagem, ['administrador_id' => $administrador->id]);

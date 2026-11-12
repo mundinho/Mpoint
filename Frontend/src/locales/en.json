@@ -182,7 +182,10 @@
       "smsResultEnabled": "Result SMS",
       "resultSmsText": "Result SMS text",
       "resultSmsPlaceholder": "Enter the message that will be sent to the participant.",
-      "resultSmsHint": "If left empty, the automatic texts are sent: \"Parabéns 🎉 você ganhou [prize name].\" to winners and \"Que pena☹️Não foi desta.\" to everyone else."
+      "resultSmsHint": "If left empty, the automatic texts are sent: \"Parabéns 🎉 você ganhou [prize name].\" to winners and \"Que pena☹️Não foi desta.\" to everyone else.",
+      "winnerNoticePhone": "Winner notification number",
+      "winnerNoticeHint": "Every time someone wins, this number gets an SMS with the winner’s name and phone, the prize and the winning number (in addition to the SMS sent to the winner). Leave empty to turn it off.",
+      "winnerNoticeInvalid": "Invalid winner notification number. Use the format 8XXXXXXXX (e.g. 84 123 4567)."
     },
     "campaignPrizes": {
       "prize": "Prize",

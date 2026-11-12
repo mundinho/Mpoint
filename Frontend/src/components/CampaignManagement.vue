@@ -22,6 +22,13 @@ updateCampaignPrize,
 deleteCampaignPrize,
 } from '../services/api'
 import { campaignHostSuffix, campaignLink, isValidCampaignSlug } from '../site'
+import { isValidMozPhone, normalizeMozPhone } from '../utils/telefone'
+
+// 258841234567 → 84 123 4567 (como se escreve no formulário)
+function formatNoticePhone(value) {
+  const local = String(value || '').replace(/^258/, '')
+  return local.replace(/^(\d{2})(\d{3})(\d{4})$/, '$1 $2 $3')
+}
 
 const { t } = useI18n()
 
@@ -80,7 +87,8 @@ const campaign = ref({
   totalPrizes: 10,
   otpValidity: 5,
   smsResultEnabled: true,
-resultSmsText: ''
+resultSmsText: '',
+  winnerNoticePhone: ''
 })
 
 const originalCampaign = ref(null)
@@ -196,7 +204,8 @@ function applyCampaignResponse(campaignResponse) {
     totalPrizes: campaignResponse.total_premios || 10,
     otpValidity: campaignResponse.otp_validade_minutos || 5,
     smsResultEnabled:campaignResponse.sms_resultado_ativo ?? true,
-    resultSmsText: campaignResponse.texto_sms_resultado || ''
+    resultSmsText: campaignResponse.texto_sms_resultado || '',
+    winnerNoticePhone: formatNoticePhone(campaignResponse.telefone_notificacao_vencedor)
   }
 
   snapshotCampaign()
@@ -240,6 +249,12 @@ async function saveCampaign() {
   }
 
   const slug = (campaign.value.slug || '').trim().toLowerCase()
+  const noticePhone = (campaign.value.winnerNoticePhone || '').trim()
+
+  if (noticePhone && !isValidMozPhone(noticePhone)) {
+    showToast(t('campaignManagement.information.winnerNoticeInvalid'), 'warning')
+    return
+  }
 
   if (slug && !isValidCampaignSlug(slug)) {
     showToast(t('campaignManagement.link.invalid'), 'warning')
@@ -264,7 +279,10 @@ async function saveCampaign() {
     campaign.value.smsResultEnabled,
 
   texto_sms_resultado:
-    campaign.value.resultSmsText.trim() || null
+    campaign.value.resultSmsText.trim() || null,
+
+  telefone_notificacao_vencedor:
+    noticePhone ? normalizeMozPhone(noticePhone) : null
 },
       token
     )
@@ -1132,6 +1150,26 @@ data.numero = winningNumber
 
     <small>
       {{ t('campaignManagement.information.resultSmsHint') }}
+    </small>
+  </div>
+
+  <div class="field-group field-wide">
+    <label for="winner-notice-phone">
+      {{ t('campaignManagement.information.winnerNoticePhone') }}
+    </label>
+
+    <input
+      id="winner-notice-phone"
+      v-model="campaign.winnerNoticePhone"
+      type="tel"
+      inputmode="numeric"
+      maxlength="16"
+      autocomplete="off"
+      placeholder="84 123 4567"
+    />
+
+    <small>
+      {{ t('campaignManagement.information.winnerNoticeHint') }}
     </small>
   </div>
 </div>

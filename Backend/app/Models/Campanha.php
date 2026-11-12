@@ -20,6 +20,7 @@ class Campanha extends Model
         'otp_validade_minutos',
         'sms_resultado_ativo',
         'texto_sms_resultado',
+        'telefone_notificacao_vencedor',
     ];
 
     protected $casts = [

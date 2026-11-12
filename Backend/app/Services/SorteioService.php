@@ -81,6 +81,37 @@ class SorteioService
             }
         }
 
+        if ($participacao->resultado === 'vencedor') {
+            $this->avisarVencedor($campanha, $usuario, $participacao);
+        }
+
         return $participacao;
+    }
+
+    /**
+     * Avisa o número configurado na campanha de que alguém ganhou
+     * (independente da SMS de resultado ao participante).
+     */
+    private function avisarVencedor(Campanha $campanha, Usuario $usuario, Participacao $participacao): void
+    {
+        $destino = $campanha->telefone_notificacao_vencedor;
+
+        if (!$destino) {
+            return;
+        }
+
+        $nomeCampanha = trim(str_replace('_', ' ', (string) $campanha->nome)) ?: "Campanha {$campanha->id}";
+        $premio = $participacao->premio?->nome ?? 'um prémio';
+        $telefone = preg_replace('/^258/', '', (string) $usuario->telefone);
+
+        try {
+            $this->smsService->enviarParaNumero(
+                $destino,
+                'notificacao_vencedor',
+                "MPoints · {$nomeCampanha}: {$usuario->nome} ({$telefone}) ganhou {$premio} com o número {$participacao->numero}."
+            );
+        } catch (\RuntimeException $e) {
+            report($e);
+        }
     }
 }

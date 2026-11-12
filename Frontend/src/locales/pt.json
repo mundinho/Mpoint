@@ -182,7 +182,10 @@
       "smsResultEnabled": "SMS de resultado",
       "resultSmsText": "Texto da SMS de resultado",
       "resultSmsPlaceholder": "Escreva a mensagem que será enviada ao participante.",
-      "resultSmsHint": "Se deixar o texto vazio, são enviados os textos automáticos: «Parabéns 🎉 você ganhou [nome do prémio].» para quem ganha e «Que pena☹️Não foi desta.» para quem não ganha."
+      "resultSmsHint": "Se deixar o texto vazio, são enviados os textos automáticos: «Parabéns 🎉 você ganhou [nome do prémio].» para quem ganha e «Que pena☹️Não foi desta.» para quem não ganha.",
+      "winnerNoticePhone": "Número para aviso de vencedores",
+      "winnerNoticeHint": "Sempre que alguém ganhar, este número recebe uma SMS com o nome e telefone do vencedor, o prémio e o número premiado (além da SMS enviada ao próprio vencedor). Deixe vazio para não avisar.",
+      "winnerNoticeInvalid": "Número para aviso de vencedores inválido. Use o formato 8XXXXXXXX (ex: 84 123 4567)."
     },
     "campaignPrizes": {
       "prize": "Prémio",

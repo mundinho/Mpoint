@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Models\Campanha;
 use App\Services\CampanhaService;
 use App\Support\CampanhaSlug;
+use App\Support\Telefone;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 
@@ -193,6 +194,20 @@ class CampanhaController extends Controller
             $request->merge(['slug' => CampanhaSlug::normalizar($request->input('slug'))]);
         }
 
+        // Número de aviso de vencedores: vazio desliga; senão tem de ser um número válido
+        if ($request->has('telefone_notificacao_vencedor')) {
+            $telefone = trim((string) $request->input('telefone_notificacao_vencedor'));
+
+            try {
+                $request->merge(['telefone_notificacao_vencedor' => $telefone === '' ? null : Telefone::normalizar($telefone)]);
+            } catch (\InvalidArgumentException $e) {
+                return response()->json([
+                    'message' => $e->getMessage(),
+                    'errors' => ['telefone_notificacao_vencedor' => [$e->getMessage()]],
+                ], 422);
+            }
+        }
+
         $dados = $request->validate([
             'nome' => ['sometimes', 'nullable', 'string', 'max:255'],
             'slug' => CampanhaSlug::regras(false, $campanha->id),
@@ -203,6 +218,7 @@ class CampanhaController extends Controller
             'otp_validade_minutos' => ['sometimes', 'integer', 'min:1'],
             'sms_resultado_ativo' => ['sometimes', 'boolean'],
             'texto_sms_resultado' => ['sometimes', 'nullable', 'string', 'max:480'],
+            'telefone_notificacao_vencedor' => ['sometimes', 'nullable', 'string', 'max:20'],
         ], CampanhaSlug::mensagens());
 
         if (isset($dados['slug'])) {
