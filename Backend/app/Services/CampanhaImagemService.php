@@ -25,7 +25,8 @@ class CampanhaImagemService
 
     public function versao(Campanha $campanha): string
     {
-        return substr(sha1(self::DESENHO . '|' . $campanha->nome . '|' . $campanha->slug), 0, 12);
+        // Inclui o endereço: ao mudar de domínio as imagens são geradas de novo
+        return substr(sha1(self::DESENHO . '|' . $campanha->nome . '|' . $campanha->slug . '|' . CampanhaSlug::host($campanha)), 0, 12);
     }
 
     /**
