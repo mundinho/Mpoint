@@ -3,8 +3,8 @@
 return [
     /*
     | Sufixo dos subdomínios das campanhas: cada campanha fica acessível em
-    | https://{slug}.{host_suffix} — ex.: bci.c.mpoints.site
-    | Produção: c.mpoints.site · Demonstração: c.demo.mpoints.site
+    | https://{slug}.{host_suffix} — ex.: bci.c.mpoints.maktubia.co.mz
+    | Produção: c.mpoints.maktubia.co.mz · Demonstração: c.demo.mpoints.maktubia.co.mz
     */
     'host_suffix' => env('CAMPANHAS_HOST_SUFFIX'),
 
